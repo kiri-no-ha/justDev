@@ -1,0 +1,25 @@
+:root{
+    --surface: #1f2937;
+    
+    --text: #f0ebeb;
+    --bg: #163671;
+}
+body{
+    margin-top: 0;
+    margin-inline: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
