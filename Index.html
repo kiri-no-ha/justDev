@@ -259,13 +259,12 @@
 
     <nav class="navbar">
         <a href="./Index.html" class="navbar__logo">
-            Game<span style="color:var(--accent)">.</span>
+            <img src="./img/logo.png" alt="Медуза" class="navbar__logo-img">
         </a>
         <ul class="navbar__links">
             <li><a href="./Index.html" class="active">Скачать</a></li>
             <li><a href="./faq.html">FAQ</a></li>
         </ul>
-        <div class="navbar__user">Игрок: <span id="navUsername">—</span></div>
     </nav>
 
     <main class="page">
@@ -374,7 +373,24 @@
 
         </div>
     </main>
-
+<footer class="footer">
+    <div class="container">
+        <p class="footer__text">&copy; 2026 Все права защищены.</p>
+        
+        <div class="footer__licenses">
+            <p>
+                Шрифт <strong>uVKits</strong> (автор: wuj1av) распространяется по лицензии 
+                <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.
+            </p>
+            <p>
+                Шрифт <strong>Pac-Man 1980</strong> доступен на 
+                <a href="https://fonts-online.ru/fonts/pac-man-1980" target="_blank" rel="noopener">fonts-online.ru</a> 
+                и распространяется по лицензии 
+                <a href="https://fonts-online.ru/licenses/gpl-v3" target="_blank" rel="noopener">GNU GPL v3.0</a>.
+            </p>
+        </div>
+    </div>
+</footer>
     <script>
         const currentUser = sessionStorage.getItem('username');
         const navUsername = document.getElementById('navUsername');

@@ -156,16 +156,13 @@
 
     <nav class="navbar">
         <a href="./Index.html" class="navbar__logo">
-            Game<span style="color:var(--accent)">.</span>
+            <img src="./img/logo.png" alt="Медуза" class="navbar__logo-img">
         </a>
         <ul class="navbar__links">
             <li><a href="./Index.html" class="active">Скачать</a></li>
             <li><a href="./faq.html">FAQ</a></li>
         </ul>
-        <div class="navbar__user">Игрок: <span id="navUsername">—</span></div>
     </nav>
-
-
     <main class="page">
         <div class="container">
 
@@ -188,21 +185,6 @@
                 <div class="faq-empty__icon">🔍</div>
                 <div class="faq-empty__text">Ничего не найдено. Попробуй другой запрос.</div>
             </div>
-
-            <!--
-            ================================================================
-            КАК ДОБАВЛЯТЬ ВОПРОСЫ:
-
-            Скопируй блок .faq-category с нужным количеством .faq-item.
-            В data-question= пиши текст вопроса (для поиска).
-            В .faq-item__question → <span> — видимый текст вопроса.
-            В .faq-item__body — текст ответа.
-
-            Чтобы сделать ещё одну категорию — скопируй весь .faq-category
-            и поменяй заголовок .faq-category__title.
-            ================================================================
-            -->
-
             <!-- Категория 1 -->
             <div class="faq-category" data-category>
                 <div class="faq-category__title">Об игре</div>
@@ -319,7 +301,6 @@
                 if (match) visibleCount++;
             });
 
-            // Скрыть пустые категории
             document.querySelectorAll('[data-category]').forEach(cat => {
                 const hasVisible = [...cat.querySelectorAll('.faq-item')]
                     .some(el => el.style.display !== 'none');
