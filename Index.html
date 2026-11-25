@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>Download</title>
+        <title>Скачать</title>
 
         <link rel="stylesheet" href="./css/style.css">
         <style>
@@ -23,6 +23,28 @@
             max-width: 700px;
             margin: 0 auto;
             color: var(--text-muted);
+        }
+
+        /* ---- Кнопка языка (справа, вне потока) ---- */
+        .navbar__lang {
+            position: absolute;
+            right: var(--space-6);
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            cursor: pointer;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        .navbar__lang:hover {
+            background: var(--accent);
+            color: #fff;
         }
 
         /* ---- Таймер ---- */
@@ -252,6 +274,7 @@
             .screenshot-item:first-child { grid-column: auto; }
             .countdown__block { min-width: 56px; }
             .countdown__num { font-size: 34px; padding: var(--space-3); }
+            .navbar__lang { right: var(--space-3); padding: 5px 10px; font-size: 13px; }
         }
         </style>
     </head>
@@ -262,9 +285,10 @@
             <img src="./img/logo.png" alt="Медуза" class="navbar__logo-img">
         </a>
         <ul class="navbar__links">
-            <li><a href="./Index.html" class="active">Скачать</a></li>
-            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./Index.html" class="active" data-ru="Скачать" data-en="Download">Скачать</a></li>
+            <li><a href="./faq.html" data-ru="FAQ" data-en="FAQ">FAQ</a></li>
         </ul>
+        <button type="button" class="navbar__lang" id="langToggle" aria-label="Switch language">EN</button>
     </nav>
 
     <main class="page">
@@ -272,72 +296,85 @@
 
             <section class="download-hero">
                 <h1 class="page__title download-hero__title">Where the gears creak</h1>
-                <p class="download-hero__subtitle">
+                <p class="download-hero__subtitle"
+                   data-ru="Пролог игры про мэкуру, рассказывает о похождениях двух дев в странном подземном мире"
+                   data-en="A prologue about a mekura girl, telling the story of two girls wandering a creepy underground world">
                     Пролог игры про мэкуру, расказывает о похождении двух дев
-                    в стремном подземном мире 
+                    в странном подземном мире
                 </p>
             </section>
 
             <div class="countdown-wrap" id="countdownSection">
-                <div class="countdown-label">До выхода 2 главы</div>
+                <div class="countdown-label" data-ru="До выхода 2 главы" data-en="Until chapter 2 release">До выхода 2 главы</div>
                 <div class="countdown" id="countdown">
                     <div class="countdown__block">
                         <div class="countdown__num" id="cd-days">00</div>
-                        <div class="countdown__unit">дней</div>
+                        <div class="countdown__unit" data-ru="дней" data-en="days">дней</div>
                     </div>
                     <div class="countdown__sep">:</div>
                     <div class="countdown__block">
                         <div class="countdown__num" id="cd-hours">00</div>
-                        <div class="countdown__unit">часов</div>
+                        <div class="countdown__unit" data-ru="часов" data-en="hours">часов</div>
                     </div>
                     <div class="countdown__sep">:</div>
                     <div class="countdown__block">
                         <div class="countdown__num" id="cd-mins">00</div>
-                        <div class="countdown__unit">минут</div>
+                        <div class="countdown__unit" data-ru="минут" data-en="minutes">минут</div>
                     </div>
                     <div class="countdown__sep">:</div>
                     <div class="countdown__block">
                         <div class="countdown__num" id="cd-secs">00</div>
-                        <div class="countdown__unit">секунд</div>
+                        <div class="countdown__unit" data-ru="секунд" data-en="seconds">секунд</div>
                     </div>
                 </div>
             </div>
 
-            <div class="countdown-released" id="releasedMsg">
+            <div class="countdown-released" id="releasedMsg"
+                 data-ru="Игра уже вышла! Скачивай ниже."
+                 data-en="The game is out! Download it below.">
                  Игра уже вышла! Скачивай ниже.
             </div>
             <section class="download-card">
                 <div class="version-badge">beta 1.0.0</div>
-                <div class="download-card__title">Последняя сборка</div>
-                <div class="download-card__text">
+                <div class="download-card__title" data-ru="Последняя сборка" data-en="Latest build">Последняя сборка</div>
+                <div class="download-card__text"
+                     data-ru="Здесь размести описание текущего билда, изменений и дополнительную информацию."
+                     data-en="Put the description of the current build, changelog and additional info here.">
                     Здесь размести описание текущего билда,
                     изменений и дополнительную информацию.
                 </div>
-                <a href="./downloads/Game.zip" class="btn btn--primary download-btn" download>Скачать игру</a>
+                <a href="./downloads/Game.zip" class="btn btn--primary download-btn" download
+                   data-ru="Скачать игру" data-en="Download the game">Скачать игру</a>
             </section>
 
             <div class="info-grid">
                 <div class="info-box">
-                    <div class="info-box__title">О проекте</div>
-                    <div class="info-box__content">короткая история что заложит базу про таинственный мир подземелий монстров и сумашедших.</div>
+                    <div class="info-box__title" data-ru="О проекте" data-en="About">О проекте</div>
+                    <div class="info-box__content"
+                         data-ru="Короткая история, что заложит базу про таинственный мир подземелий монстров и сумасшедших."
+                         data-en="A short story that lays the foundation of a mysterious world of underground monsters and madmen.">
+                        короткая история что заложит базу про таинственный мир подземелий монстров и сумашедших.
+                    </div>
                 </div>
                 <div class="info-box">
                     <div class="info-box__title" data-ru="Особенности" data-en="Features">Особенности</div>
-                    <div class="info-box__content" data-ru="Жанры: приключения и детектив<br>Возможно, будет черный юмор<br>Рейтинг R" data-en="Genres: Adventure and Detective<br>Might contain dark humor<br>R Rating">
+                    <div class="info-box__content"
+                         data-ru="Жанры: приключения и детектив<br>Возможно, будет черный юмор<br>Рейтинг R"
+                         data-en="Genres: Adventure and Detective<br>Might contain dark humor<br>R Rating">
                         Жанры: приключения и детектив<br>
                         Возможно, будет черный юмор<br>
                         Рейтинг R
                     </div>
                 </div>
                 <div class="info-box">
-                    <div class="info-box__title">Системные требования</div>
+                    <div class="info-box__title" data-ru="Системные требования" data-en="System requirements">Системные требования</div>
                     <div class="info-box__content">
                         <ul class="system-list">
-                            <li>Windows 7 / 8 / 10 / 11 (x64)</li>
-                            <li>2 ГБ ОЗУ</li>
-                            <li>DirectX 9.0c или OpenGL 2.0</li>
-                            <li>Любой 2-ядерный CPU (от 1.8 ГГц)</li>
-                            <li>300 МБ свободного места</li>
+                            <li data-ru="Windows 7 / 8 / 10 / 11 (x64)" data-en="Windows 7 / 8 / 10 / 11 (x64)">Windows 7 / 8 / 10 / 11 (x64)</li>
+                            <li data-ru="2 ГБ ОЗУ" data-en="2 GB RAM">2 ГБ ОЗУ</li>
+                            <li data-ru="DirectX 9.0c или OpenGL 2.0" data-en="DirectX 9.0c or OpenGL 2.0">DirectX 9.0c или OpenGL 2.0</li>
+                            <li data-ru="Любой 2-ядерный CPU (от 1.8 ГГц)" data-en="Any dual-core CPU (1.8 GHz or faster)">Любой 2-ядерный CPU (от 1.8 ГГц)</li>
+                            <li data-ru="300 МБ свободного места" data-en="300 MB of free space">300 МБ свободного места</li>
                         </ul>
                     </div>
                 </div>
@@ -352,7 +389,9 @@
                             <img src="./img/img1.png" alt="Выбор действия" loading="lazy">
                         </div>
                         <div class="screenshot-item__footer">
-                            <span class="screenshot-item__caption" data-ru="вы делаете сомнительные действия мир их делает тоже" data-en="Empty houses and a strange underground world">вы делаете сомнительные действия мир их делает тоже</span>
+                            <span class="screenshot-item__caption"
+                                  data-ru="вы делаете сомнительные действия — мир их делает тоже"
+                                  data-en="You do questionable things — the world does them too">вы делаете сомнительные действия мир их делает тоже</span>
                             <span class="screenshot-item__tag" data-ru="Атмосфера" data-en="Atmosphere">Атмосфера</span>
                         </div>
                     </div>
@@ -362,7 +401,9 @@
                             <img src="./img/img5.png" alt="Вы влияете на мир" loading="lazy">
                         </div>
                         <div class="screenshot-item__footer">
-                            <span class="screenshot-item__caption" data-ru="Ваши решения меняют ход истории" data-en="Your decisions change the story">Ваши решения меняют ход истории</span>
+                            <span class="screenshot-item__caption"
+                                  data-ru="Ваши решения меняют ход истории"
+                                  data-en="Your decisions change the story">Ваши решения меняют ход истории</span>
                             <span class="screenshot-item__tag" data-ru="Геймплей" data-en="Gameplay">Геймплей</span>
                         </div>
                     </div>
@@ -372,7 +413,9 @@
                             <img src="./img/img7.png" alt="Диалоги в таверне" loading="lazy">
                         </div>
                         <div class="screenshot-item__footer">
-                            <span class="screenshot-item__caption" data-ru="Живые диалоги и черный юмор" data-en="Lively dialogues and dark humor">не разу не стремные фоны</span>
+                            <span class="screenshot-item__caption"
+                                  data-ru="Ни разу не стрёмные фоны"
+                                  data-en="Totally not shady backgrounds">не разу не стремные фоны</span>
                             <span class="screenshot-item__tag" data-ru="Персонажи" data-en="Characters">Персонажи</span>
                         </div>
                     </div>
@@ -382,7 +425,9 @@
                             <img src="./img/img2.png" alt="Плохая концовка" loading="lazy">
                         </div>
                         <div class="screenshot-item__footer">
-                            <span class="screenshot-item__caption" data-ru="Несколько концовок и последствия выбора" data-en="Multiple endings and consequences of choices">Несколько концовок и последствия выбора</span>
+                            <span class="screenshot-item__caption"
+                                  data-ru="Несколько концовок и последствия выбора"
+                                  data-en="Multiple endings and consequences of choices">Несколько концовок и последствия выбора</span>
                             <span class="screenshot-item__tag" data-ru="Сюжет" data-en="Story">Сюжет</span>
                         </div>
                     </div>
@@ -393,27 +438,62 @@
     </main>
 <footer class="footer">
     <div class="container">
-        <p class="footer__text">&copy; 2026 Все права защищены.</p>
-        
+        <p class="footer__text"
+           data-ru="&copy; 2026 Все права защищены."
+           data-en="&copy; 2026 All rights reserved.">&copy; 2026 Все права защищены.</p>
+
         <div class="footer__licenses">
-            <p>
-                Шрифт <strong>uVKits</strong> (автор: wuj1av) распространяется по лицензии 
+            <p data-ru="Шрифт <strong>uVKits</strong> (автор: wuj1av) распространяется по лицензии <a href=&quot;https://scripts.sil.org/OFL&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>SIL Open Font License 1.1</a>."
+               data-en="The <strong>uVKits</strong> font (author: wuj1av) is distributed under the <a href=&quot;https://scripts.sil.org/OFL&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>SIL Open Font License 1.1</a>.">
+                Шрифт <strong>uVKits</strong> (автор: wuj1av) распространяется по лицензии
                 <a href="https://scripts.sil.org/OFL" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.
             </p>
-            <p>
-                Шрифт <strong>Pac-Man 1980</strong> доступен на 
-                <a href="https://fonts-online.ru/fonts/pac-man-1980" target="_blank" rel="noopener">fonts-online.ru</a> 
-                и распространяется по лицензии 
+            <p data-ru="Шрифт <strong>Pac-Man 1980</strong> доступен на <a href=&quot;https://fonts-online.ru/fonts/pac-man-1980&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>fonts-online.ru</a> и распространяется по лицензии <a href=&quot;https://fonts-online.ru/licenses/gpl-v3&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>GNU GPL v3.0</a>."
+               data-en="The <strong>Pac-Man 1980</strong> font is available at <a href=&quot;https://fonts-online.ru/fonts/pac-man-1980&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>fonts-online.ru</a> and is distributed under the <a href=&quot;https://fonts-online.ru/licenses/gpl-v3&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>GNU GPL v3.0</a>.">
+                Шрифт <strong>Pac-Man 1980</strong> доступен на
+                <a href="https://fonts-online.ru/fonts/pac-man-1980" target="_blank" rel="noopener">fonts-online.ru</a>
+                и распространяется по лицензии
                 <a href="https://fonts-online.ru/licenses/gpl-v3" target="_blank" rel="noopener">GNU GPL v3.0</a>.
             </p>
         </div>
     </div>
 </footer>
     <script>
+        /* ---------- Язык ---------- */
+        const langToggle = document.getElementById('langToggle');
+        const TITLES = { ru: 'Скачать', en: 'Download' };
+
+        function applyLang(lang) {
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-ru]').forEach((el) => {
+                const value = el.getAttribute('data-' + lang);
+                if (value !== null) el.innerHTML = value;
+            });
+
+            document.title = TITLES[lang] || TITLES.ru;
+
+            langToggle.textContent = lang === 'ru' ? 'EN' : 'RU';
+            langToggle.title = lang === 'ru' ? 'Switch to English' : 'Переключить на русский';
+            langToggle.setAttribute('aria-label', langToggle.title);
+
+            localStorage.setItem('lang', lang);
+        }
+
+        let currentLang = localStorage.getItem('lang') || 'ru';
+        applyLang(currentLang);
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            applyLang(currentLang);
+        });
+
+        /* ---------- Пользователь ---------- */
         const currentUser = sessionStorage.getItem('username');
         const navUsername = document.getElementById('navUsername');
-        if (currentUser) navUsername.textContent = currentUser;
+        if (currentUser && navUsername) navUsername.textContent = currentUser;
 
+        /* ---------- Таймер ---------- */
         const RELEASE = new Date('2027-01-05T00:00:00+03:00');
 
         function pad(n) { return String(n).padStart(2, '0'); }
