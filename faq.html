@@ -155,11 +155,11 @@
 <body>
 
     <nav class="navbar">
-        <a href="./Index.html" class="navbar__logo">
+        <a href="./index.html" class="navbar__logo">
             <img src="./img/logo.png" alt="Медуза" class="navbar__logo-img">
         </a>
         <ul class="navbar__links">
-            <li><a href="./Index.html" class="active">Скачать</a></li>
+            <li><a href="./index.html" class="active">Скачать</a></li>
             <li><a href="./faq.html">FAQ</a></li>
         </ul>
     </nav>
@@ -192,76 +192,22 @@
 
                     <div class="faq-item" data-question="вопрос об игре">
                         <button class="faq-item__question" aria-expanded="false">
-                            <span>Вопрос об игре — замени этот текст</span>
+                            <span>здесь мог бы быть ваш вопрос</span>
                             <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <line x1="12" y1="5" x2="12" y2="19"/>
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                             </svg>
                         </button>
                         <div class="faq-item__body">
-                            Ответ на вопрос — замени этот текст своим.
+                            оставляйте те в коментариях
                         </div>
                     </div>
-
-                    <div class="faq-item" data-question="ещё один вопрос">
-                        <button class="faq-item__question" aria-expanded="false">
-                            <span>Ещё один вопрос — замени этот текст</span>
-                            <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <line x1="12" y1="5" x2="12" y2="19"/>
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                            </svg>
-                        </button>
-                        <div class="faq-item__body">
-                            Ответ на вопрос — замени этот текст своим.
-                        </div>
-                    </div>
-
                 </div>
             </div>
-
-            <!-- Категория 2 -->
-            <div class="faq-category" data-category>
-                <div class="faq-category__title">Геймплей</div>
-                <div class="faq-list">
-
-                    <div class="faq-item" data-question="вопрос про геймплей">
-                        <button class="faq-item__question" aria-expanded="false">
-                            <span>Вопрос про геймплей — замени этот текст</span>
-                            <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <line x1="12" y1="5" x2="12" y2="19"/>
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                            </svg>
-                        </button>
-                        <div class="faq-item__body">
-                            Ответ на вопрос — замени этот текст своим.
-                        </div>
-                    </div>
-
-                    <div class="faq-item" data-question="технический вопрос">
-                        <button class="faq-item__question" aria-expanded="false">
-                            <span>Технический вопрос — замени этот текст</span>
-                            <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <line x1="12" y1="5" x2="12" y2="19"/>
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                            </svg>
-                        </button>
-                        <div class="faq-item__body">
-                            Ответ на вопрос — замени этот текст своим.
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
         </div>
     </main>
 
     <script>
-        // Ник в навбаре
-        const currentUser = sessionStorage.getItem('username');
-        const navUsername = document.getElementById('navUsername');
-        if (currentUser) navUsername.textContent = currentUser;
-
         // Аккордеон
         document.querySelectorAll('.faq-item__question').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -310,6 +256,5 @@
             emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
         });
     </script>
-
 </body>
 </html>
