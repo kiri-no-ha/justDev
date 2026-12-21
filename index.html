@@ -8,6 +8,9 @@
 
         <link rel="stylesheet" href="./css/style.css">
         <style>
+        /* страховка от горизонтального скролла на мобилках */
+        body { overflow-x: hidden; }
+
         /* ---- Герой ---- */
         .download-hero {
             text-align: center;
@@ -52,7 +55,7 @@
             text-align: center;
             margin-bottom: var(--space-10);
         }
-
+        
         .countdown-label {
             font-size: 13px;
             text-transform: uppercase;
@@ -60,49 +63,55 @@
             color: var(--text-faint);
             margin-bottom: var(--space-4);
         }
-
+        
         .countdown {
-            display: inline-flex;
-            gap: var(--space-3);
+            display: flex;
+            justify-content: center;
             align-items: flex-start;
+            gap: clamp(6px, 1.8vw, 16px);
+            width: 100%;
         }
-
+        
         .countdown__block {
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-width: 72px;
+            flex: 1 1 0;
+            min-width: 0;
         }
-
+        
         .countdown__num {
             font-family: var(--font-display);
-            font-size: 48px;
+            font-size: clamp(20px, 6.2vw, 48px);
             line-height: 1;
             color: var(--accent);
             background: var(--surface);
             border: 1px solid var(--border);
-            padding: var(--space-4) var(--space-5);
+            padding: clamp(8px, 2.2vw, 16px) clamp(4px, 1.4vw, 20px);
             width: 100%;
             text-align: center;
             transition: color 0.2s;
         }
-
+        
         .countdown__unit {
-            font-size: 11px;
+            font-size: clamp(9px, 1.4vw, 11px);
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--text-faint);
-            margin-top: var(--space-2);
+            margin-top: clamp(4px, 1vw, 8px);
+            white-space: nowrap;
         }
-
+        
         .countdown__sep {
             font-family: var(--font-display);
-            font-size: 40px;
+            font-size: clamp(18px, 5vw, 40px);
+            line-height: 1;
             color: var(--text-faint);
-            margin-top: 14px;
+            margin-top: clamp(6px, 2.6vw, 20px);
             user-select: none;
+            flex: 0 0 auto;
         }
-
+        
         .countdown-released {
             display: none;
             text-align: center;
@@ -111,7 +120,6 @@
             font-size: 20px;
             margin-bottom: var(--space-10);
         }
-
         /* ---- Карточка скачивания ---- */
         .download-card {
             background: var(--surface);
@@ -269,59 +277,11 @@
             padding: 3px 8px;
         }
 
-      @media (max-width: 600px) {
-    .screenshots-grid { grid-template-columns: 1fr; }
-    .screenshot-item:first-child { grid-column: auto; }
-    .navbar__lang { right: var(--space-3); padding: 5px 10px; font-size: 13px; }
-          
-    .countdown {
-        display: flex;
-        justify-content: center;
-        width: 100%;
-        gap: 2px;
-    }
-
-    .countdown__block {
-        flex: 1; 
-        min-width: 0; 
-    }
-
-    .countdown__num {
-        font-size: 22px;
-        padding: 6px 0; 
-        width: 100%;
-        line-height: 1.1;
-    }
-
-    .countdown__unit {
-        font-size: 9px;
-        margin-top: 2px;
-        white-space: nowrap;
-    }
-
-    .countdown__sep {
-        font-size: 22px;
-        margin-top: 5px;
-        line-height: 1.1;
-        width: 12px; 
-        text-align: center;
-        flex-shrink: 0;
-    }
-}
-
-/* Для самых узких экранов (iPhone SE и т.д.) */
-@media (max-width: 360px) {
-    .countdown__num { font-size: 18px; padding: 5px 0; }
-    .countdown__sep { font-size: 18px; width: 10px; margin-top: 4px; }
-    .countdown__unit { font-size: 8px; }
-}
-/* Для самых узких экранов (iPhone SE, старые Android) */
-@media (max-width: 360px) {
-    .countdown { gap: 4px; }
-    .countdown__num { font-size: 22px; padding: 6px 2px; }
-    .countdown__sep { font-size: 22px; margin-top: 5px; }
-    .countdown__unit { font-size: 9px; }
-}
+        @media (max-width: 600px) {
+            .screenshots-grid { grid-template-columns: 1fr; }
+            .screenshot-item:first-child { grid-column: auto; }
+            .navbar__lang { right: var(--space-3); padding: 5px 10px; font-size: 13px; }
+        }
         </style>
     </head>
     <body>
@@ -374,21 +334,25 @@
                     </div>
                 </div>
             </div>
-                <section class="download-card">
-                    <div class="version-badge">Prologue - beta 1.0.3</div>
-                    <div class="download-card__title" data-ru="Пролог доступен!" data-en="Prologue is available!">Пролог доступен!</div>
-                    <div class="download-card__text"
-                         data-ru="Первая глава уже здесь. Оцените начало истории, атмосферу подземелья и черный юмор. Выберите версию для Windows или Android."
-                         data-en="The first chapter is here. Experience the beginning of the story, the dungeon atmosphere, and dark humor. Choose the version for Windows or Android.">
-                        Первая глава уже здесь. Оцените начало истории, атмосферу подземелья и черный юмор. Выберите версию для Windows или Android.
-                    </div>
-                    <div class="download-actions" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-                        <a href="./downloads/Wherethegearscreak-beta-1.0.3-pc.zip" class="btn btn--primary download-btn" download
-                           data-ru="Скачать для Windows (ZIP)" data-en="Download for Windows (ZIP)">Скачать для Windows (ZIP)</a>
-                        <a href="./downloads/com.wherethegearscreak.game-0.3-1797849966-release.apk" class="btn btn--primary download-btn" download
-                           data-ru="Скачать для Android (APK)" data-en="Download for Android (APK)">Скачать для Android (APK)</a>
-                    </div>
-                </section>
+
+            <div class="countdown-released" id="releasedMsg">Глава 2 уже доступна!</div>
+
+            <section class="download-card">
+                <div class="version-badge">Prologue - beta 1.0.3</div>
+                <div class="download-card__title" data-ru="Пролог доступен!" data-en="Prologue is available!">Пролог доступен!</div>
+                <div class="download-card__text"
+                     data-ru="Первая глава уже здесь. Оцените начало истории, атмосферу подземелья и черный юмор. Выберите версию для Windows или Android."
+                     data-en="The first chapter is here. Experience the beginning of the story, the dungeon atmosphere, and dark humor. Choose the version for Windows or Android.">
+                    Первая глава уже здесь. Оцените начало истории, атмосферу подземелья и черный юмор. Выберите версию для Windows или Android.
+                </div>
+                <div class="download-actions" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <a href="./downloads/Wherethegearscreak-beta-1.0.3-pc.zip" class="btn btn--primary download-btn" download
+                       data-ru="Скачать для Windows (ZIP)" data-en="Download for Windows (ZIP)">Скачать для Windows (ZIP)</a>
+                    <a href="./downloads/com.wherethegearscreak.game-0.3-1797849966-release.apk" class="btn btn--primary download-btn" download
+                       data-ru="Скачать для Android (APK)" data-en="Download for Android (APK)">Скачать для Android (APK)</a>
+                </div>
+            </section>
+
             <div class="info-grid">
                 <div class="info-box">
                     <div class="info-box__title" data-ru="О проекте" data-en="About">О проекте</div>
@@ -424,10 +388,8 @@
 
             <section class="screenshots-section">
                   <div class="screenshots-grid">
-                    <!-- ГЛАВНЫЙ СКРИНШОТ (на всю ширину) -->
                     <div class="screenshot-item">
                         <div class="screenshot-item__media">
-                            <!-- Сюда лучше гифку, но пока ставим деревню -->
                             <img src="./img/img1.png" alt="Выбор действия" loading="lazy">
                         </div>
                         <div class="screenshot-item__footer">
