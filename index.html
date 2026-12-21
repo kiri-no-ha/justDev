@@ -269,44 +269,52 @@
             padding: 3px 8px;
         }
 
-        @media (max-width: 600px) {
+      @media (max-width: 600px) {
     .screenshots-grid { grid-template-columns: 1fr; }
     .screenshot-item:first-child { grid-column: auto; }
     .navbar__lang { right: var(--space-3); padding: 5px 10px; font-size: 13px; }
-
-    /* ---- ИСПРАВЛЕНИЕ ТАЙМЕРА ---- */
+          
     .countdown {
         display: flex;
         justify-content: center;
         width: 100%;
-        gap: 6px; /* Компактные отступы между блоками */
+        gap: 2px;
     }
 
     .countdown__block {
-        flex: 1; /* Растягивается равномерно, занимая доступную ширину */
-        min-width: 0; /* Отменяем жесткое ограничение в 72px/56px */
-        max-width: 65px; /* Не даем стать слишком огромным */
+        flex: 1; 
+        min-width: 0; 
     }
 
     .countdown__num {
-        font-size: 26px; /* Оптимальный размер для мобильных */
-        padding: 8px 2px; /* Минимальные боковые отступы */
+        font-size: 22px;
+        padding: 6px 0; 
+        width: 100%;
         line-height: 1.1;
     }
 
     .countdown__unit {
-        font-size: 10px;
-        margin-top: 4px;
-        white-space: nowrap; /* Текст "дней"/"часов" не переносится */
+        font-size: 9px;
+        margin-top: 2px;
+        white-space: nowrap;
     }
 
     .countdown__sep {
-        font-size: 26px;
-        margin-top: 6px; /* Визуальное выравнивание с цифрами */
+        font-size: 22px;
+        margin-top: 5px;
         line-height: 1.1;
+        width: 12px; 
+        text-align: center;
+        flex-shrink: 0;
     }
 }
 
+/* Для самых узких экранов (iPhone SE и т.д.) */
+@media (max-width: 360px) {
+    .countdown__num { font-size: 18px; padding: 5px 0; }
+    .countdown__sep { font-size: 18px; width: 10px; margin-top: 4px; }
+    .countdown__unit { font-size: 8px; }
+}
 /* Для самых узких экранов (iPhone SE, старые Android) */
 @media (max-width: 360px) {
     .countdown { gap: 4px; }
